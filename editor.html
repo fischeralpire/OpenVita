@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Lebenslauf ausfüllen, prüfen und als PDF speichern.">
+  <title>Lebenslauf erstellen, OpenVita</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="index.html">OpenVita</a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="editor.html" aria-current="page">Lebenslauf erstellen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="inhalt" tabindex="-1">
+    <div class="wrap wide">
+      <h1>Lebenslauf erstellen</h1>
+      <p class="lead">Alle Felder sind freiwillig. Was du leer lässt, erscheint nicht im Lebenslauf.</p>
+      <noscript><p class="note">Der Editor braucht JavaScript. Bitte schalte es für diese Seite ein.</p></noscript>
+      <div class="cols">
+        <form id="formular" autocomplete="on">
+          <fieldset>
+            <legend>Persönliche Angaben</legend>
+            <div class="field">
+              <label for="name">Vor- und Nachname</label>
+              <input id="name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="titel">Beruf oder Ziel</label>
+              <input id="titel" name="titel" type="text">
+            </div>
+            <div class="field">
+              <label for="email">E-Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="ort">Wohnort</label>
+              <input id="ort" name="ort" type="text" autocomplete="address-level2">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Kurzprofil</legend>
+            <div class="field">
+              <label for="profil">Zwei bis drei Sätze über dich</label>
+              <textarea id="profil" name="profil" rows="4"></textarea>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Berufserfahrung</legend>
+            <div id="liste-erfahrung"></div>
+            <button type="button" class="btn second" data-add="erfahrung">Station hinzufügen</button>
+          </fieldset>
+          <fieldset>
+            <legend>Ausbildung</legend>
+            <div id="liste-ausbildung"></div>
+            <button type="button" class="btn second" data-add="ausbildung">Ausbildung hinzufügen</button>
+          </fieldset>
+          <fieldset>
+            <legend>Kenntnisse und Sprachen</legend>
+            <div class="field">
+              <label for="kenntnisse">Kenntnisse, eine pro Zeile</label>
+              <textarea id="kenntnisse" name="kenntnisse" rows="4"></textarea>
+            </div>
+            <div class="field">
+              <label for="sprachen">Sprachen mit Niveau, eine pro Zeile</label>
+              <textarea id="sprachen" name="sprachen" rows="3"></textarea>
+            </div>
+          </fieldset>
+        </form>
+        <div class="side">
+          <section aria-labelledby="h-vorschau">
+            <h2 id="h-vorschau">Vorschau</h2>
+            <article id="vorschau" class="paper"></article>
+          </section>
+          <section class="tools" aria-labelledby="h-fertig">
+            <h2 id="h-fertig">Fertig?</h2>
+            <p><button type="button" class="btn" id="drucken">Als PDF speichern oder drucken</button></p>
+            <p class="small">Wähle im Druckdialog "Als PDF speichern" als Ziel.</p>
+          </section>
+          <section class="tools" aria-labelledby="h-spaeter">
+            <h2 id="h-spaeter">Später weitermachen</h2>
+            <p class="check"><input type="checkbox" id="merken" aria-describedby="merken-info"> <label for="merken">Eingaben in diesem Browser merken</label></p>
+            <p class="small" id="merken-info">Nur einschalten, wenn niemand sonst dieses Gerät nutzt.</p>
+            <details>
+              <summary>Auf einem anderen Gerät weitermachen</summary>
+              <p>Speichere deinen Entwurf als Datei und öffne sie auf dem anderen Gerät hier wieder.</p>
+              <p class="row">
+                <button type="button" class="btn second" id="sichern">Entwurf speichern</button>
+                <button type="button" class="btn second" id="laden">Entwurf öffnen</button>
+                <input type="file" id="datei" accept=".json,application/json" hidden>
+              </p>
+            </details>
+          </section>
+          <section class="tools" aria-labelledby="h-neu">
+            <h2 id="h-neu">Neu anfangen</h2>
+            <p class="row">
+              <button type="button" class="btn danger" id="loeschen">Alles löschen</button>
+            </p>
+            <div id="bestaetigung" class="note" hidden>
+              <p id="b-text">Alle Eingaben löschen? Das lässt sich nicht rückgängig machen.</p>
+              <p class="row">
+                <button type="button" class="btn danger" id="ja" aria-describedby="b-text">Ja, löschen</button>
+                <button type="button" class="btn second" id="nein">Abbrechen</button>
+              </p>
+            </div>
+          </section>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <nav aria-label="Rechtliches und Projekt">
+        <ul>
+          <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="projekt.html">Projekt und Copyright</a></li>
+        </ul>
+      </nav>
+      <p>Entstanden im Rahmen des Uni-Projekts Accessibility an der Hochschule Düsseldorf (HSD).</p>
+      <p>© 2026 Joanna, Salima und Azra. Code unter <a href="projekt.html#lizenz">MIT-Lizenz</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
